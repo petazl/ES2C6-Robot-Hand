@@ -71,7 +71,7 @@ bool gripperReleased = false;
 byte clearSamples = 0;
 // Force threshold, PWM, close direction, close timeout, full opening time.
 // Check the two-second close timeout on the bench.
-const GripperSettings GRIPPER_SETTINGS{200, 150, HIGH, 2000, 10000};
+const GripperSettings GRIPPER_SETTINGS{30, 150, HIGH, 2000, 10000};
 
 void updateGripper(unsigned long now, bool release, bool rangeUpdated, bool objectNear,
                    int force, const GripperSettings &settings);
