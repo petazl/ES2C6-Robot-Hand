@@ -24,25 +24,26 @@ const int SHOULDER_DIRECTION = 1;
 const int ELBOW_DIRECTION = 1;
 const int WRIST_TILT_DIRECTION = 1;
 const int JOYSTICK_X_DIRECTION = 1;
-const int BASE_STOP_US = 1500;  // Adjust until the FS90R stays still.
+const int BASE_STOP_US = 1450;  // Adjust until the FS90R stays still.
 const int MANUAL_SWING_US = 300;
 const int FS90R_MIN_US = 1200;
 const int FS90R_MAX_US = 1800;
-const int SG90_MIN_US = 1000;
-const int SG90_MAX_US = 2000;
+const int FT5320M_MIN_US = 500;
+const int FT5320M_MAX_US = 2500;
 
-// Starting limits from the previous sketch. Check assembled clearance.
-const float SHOULDER_MIN = 20, SHOULDER_MAX = 150;
-const float ELBOW_MIN = 30, ELBOW_MAX = 160;
-const float WRIST_TILT_MIN = 20, WRIST_TILT_MAX = 160;
-const float POT_SLEW_RATE = 120.0f;  // Commanded degrees per second.
+// Bench-test limits only: set safe mechanical limits before assembly.
+const float SHOULDER_MIN = 0, SHOULDER_MAX = 180;
+const float ELBOW_MIN = 0, ELBOW_MAX = 180;
+const float WRIST_TILT_MIN = 0, WRIST_TILT_MAX = 180;
+const float POT_SLEW_RATE = 45.0f;  // Commanded degrees per second after startup.
+const unsigned long POWER_SETTLE_MS = 1000;  // Allow the 5 V supply to settle.
 const int STICK_CENTER = 512;
 const int STICK_DEADBAND = 32;
 const unsigned long CONTROL_INTERVAL_MS = 20;
-const unsigned long RANGE_INTERVAL_MS = 60;
+const unsigned long RANGE_INTERVAL_MS = 250;  // Match the standalone sensor test.
 const unsigned long BUTTON_DEBOUNCE_MS = 25;
-const unsigned long NEAR_ECHO_US = 875;  // About 15 cm round-trip at 343 m/s.
-const unsigned long ECHO_TIMEOUT_US = 3000;
+const unsigned long NEAR_ECHO_US = 583;  // Approximately 10 cm round-trip.
+const unsigned long ECHO_TIMEOUT_US = 30000;  // Match the standalone sensor test.
 
 Servo baseServo;
 Servo shoulderServo;
@@ -99,7 +100,7 @@ void controlBase() {
 
 void writeAngle(Servo &servo, float degrees, int direction) {
     const float angle = 90 + (degrees - 90) * direction;
-    const float pulse = SG90_MIN_US + (SG90_MAX_US - SG90_MIN_US) * angle / 180.0f;
+    const float pulse = FT5320M_MIN_US + (FT5320M_MAX_US - FT5320M_MIN_US) * angle / 180.0f;
     servo.writeMicroseconds(lroundf(pulse));
 }
 
@@ -226,20 +227,26 @@ void setup() {
     pinMode(ECHO_PIN, INPUT);
     pinMode(BUTTON_PIN, INPUT_PULLUP);  // Joystick switch connects D11 to ground.
     pinMode(LED_PIN, OUTPUT);
-    baseServo.attach(BASE_PIN);
-    shoulderServo.attach(SHOULDER_PIN);
-    elbowServo.attach(ELBOW_PIN);
-    wristTiltServo.attach(WRIST_TILT_PIN);
+    // Match each pot to the joint's actual position before power-on:
+    // the first servo command can move quickly from an unknown angle.
+    delay(POWER_SETTLE_MS);
+    shoulderAngle = SHOULDER_MIN + (SHOULDER_MAX - SHOULDER_MIN) * (analogRead(SHOULDER_POT) / 1023.0f);
+    elbowAngle = ELBOW_MIN + (ELBOW_MAX - ELBOW_MIN) * (analogRead(ELBOW_POT) / 1023.0f);
+    wristTiltAngle = WRIST_TILT_MIN + (WRIST_TILT_MAX - WRIST_TILT_MIN) * (analogRead(WRIST_TILT_POT) / 1023.0f);
     baseServo.writeMicroseconds(BASE_STOP_US);
     writeAngle(shoulderServo, shoulderAngle, SHOULDER_DIRECTION);
     writeAngle(elbowServo, elbowAngle, ELBOW_DIRECTION);
     writeAngle(wristTiltServo, wristTiltAngle, WRIST_TILT_DIRECTION);
+    baseServo.attach(BASE_PIN);
+    shoulderServo.attach(SHOULDER_PIN, FT5320M_MIN_US, FT5320M_MAX_US);
+    elbowServo.attach(ELBOW_PIN, FT5320M_MIN_US, FT5320M_MAX_US);
+    wristTiltServo.attach(WRIST_TILT_PIN, FT5320M_MIN_US, FT5320M_MAX_US);
     digitalWrite(LED_PIN, HIGH);  // Firmware is running.
 }
 
 void loop() {
     static unsigned long lastRange = 0;
-    static unsigned long lastControl = 0;
+    static unsigned long lastControl = millis();
     static bool objectNear = false;
     const unsigned long now = millis();
     const bool release = releasePressed(now);
