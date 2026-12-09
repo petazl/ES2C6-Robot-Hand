@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ES2C6">
+  <link name="base">
+    <inertial>
+      <mass value="1" />
+      <inertia ixx=".0002" iyy=".0002" izz=".0002" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0 -0.0 -0.0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../cad/reconstructed/base.step" scale=".001 .001 .001" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="yaw">
+    <inertial>
+      <mass value="0.15" />
+      <inertia ixx=".0002" iyy=".0002" izz=".0002" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.10495 -0.053649999999999996 -0.13259" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../cad/reconstructed/yaw.step" scale=".001 .001 .001" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="upper">
+    <inertial>
+      <mass value="0.15" />
+      <inertia ixx=".0002" iyy=".0002" izz=".0002" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.07195 -0.053649999999999996 -0.18609" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../cad/reconstructed/upper.step" scale=".001 .001 .001" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="fore">
+    <inertial>
+      <mass value="0.15" />
+      <inertia ixx=".0002" iyy=".0002" izz=".0002" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.07195 -0.06031680711 -0.26581172654" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../cad/reconstructed/fore.step" scale=".001 .001 .001" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="tool">
+    <inertial>
+      <mass value="0.1" />
+      <inertia ixx=".0002" iyy=".0002" izz=".0002" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.07195 -0.00055 -0.31899" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../cad/reconstructed/tool.step" scale=".001 .001 .001" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="J0_base_yaw" type="continuous">
+    <parent link="base" />
+    <child link="yaw" />
+    <origin xyz="0.10495 0.053649999999999996 0.13259" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <joint name="J1_shoulder" type="revolute">
+    <parent link="yaw" />
+    <child link="upper" />
+    <origin xyz="-0.033 0.0 0.05349999999999999" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1" velocity="0.7853981633974483" />
+  </joint>
+  <joint name="J2_elbow" type="revolute">
+    <parent link="upper" />
+    <child link="fore" />
+    <origin xyz="0.0 0.006666807110000006 0.07972172654000001" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1" velocity="0.7853981633974483" />
+  </joint>
+  <joint name="J3_wrist_tilt" type="revolute">
+    <parent link="fore" />
+    <child link="tool" />
+    <origin xyz="0.0 -0.05976680711 0.05317827345999998" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="1" velocity="0.7853981633974483" />
+  </joint>
+</robot>

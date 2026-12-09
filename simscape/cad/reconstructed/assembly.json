@@ -1,0 +1,547 @@
+{
+  "units": "mm",
+  "joints": [
+    {
+      "name": "J0_base_yaw",
+      "parent": "base",
+      "child": "yaw",
+      "origin_mm": [
+        104.95,
+        53.65,
+        132.59
+      ],
+      "axis_world": [
+        0,
+        0,
+        1
+      ],
+      "limits_deg": null,
+      "zero": "STEP pose assumed to correspond to servo command 90 degrees"
+    },
+    {
+      "name": "J1_shoulder",
+      "parent": "yaw",
+      "child": "upper",
+      "origin_mm": [
+        71.95,
+        53.65,
+        186.09
+      ],
+      "axis_world": [
+        1,
+        0,
+        0
+      ],
+      "limits_deg": [
+        -70,
+        60
+      ],
+      "zero": "STEP pose assumed to correspond to servo command 90 degrees"
+    },
+    {
+      "name": "J2_elbow",
+      "parent": "upper",
+      "child": "fore",
+      "origin_mm": [
+        71.95,
+        60.31680711,
+        265.81172654
+      ],
+      "axis_world": [
+        1,
+        0,
+        0
+      ],
+      "limits_deg": [
+        -60,
+        70
+      ],
+      "zero": "STEP pose assumed to correspond to servo command 90 degrees"
+    },
+    {
+      "name": "J3_wrist_tilt",
+      "parent": "fore",
+      "child": "tool",
+      "origin_mm": [
+        71.95,
+        0.55,
+        318.99
+      ],
+      "axis_world": [
+        1,
+        0,
+        0
+      ],
+      "limits_deg": [
+        -70,
+        70
+      ],
+      "zero": "STEP pose assumed to correspond to servo command 90 degrees"
+    }
+  ],
+  "groups": {
+    "base": {
+      "solids": 87,
+      "occurrences": [
+        {
+          "id": 593,
+          "path": "Lower Block (Hatch):1"
+        },
+        {
+          "id": 565,
+          "path": "Grabber Assembly:1/Lower Block:1"
+        },
+        {
+          "id": 566,
+          "path": "Yaw Stage:1/Yaw_Stator:1"
+        },
+        {
+          "id": 568,
+          "path": "Yaw Stage:1/SG90_Yaw_Servo:1"
+        },
+        {
+          "id": 570,
+          "path": "Yaw Stage:1/Yaw_Balls_x40:1"
+        },
+        {
+          "id": 573,
+          "path": "Yaw Stage:1/M2x6_servo_flange_screw_1:1"
+        },
+        {
+          "id": 574,
+          "path": "Yaw Stage:1/M2x6_servo_flange_screw_2:1"
+        },
+        {
+          "id": 596,
+          "path": "Handle M4:1"
+        },
+        {
+          "id": 575,
+          "path": "Handle M4:1/Handle:1"
+        },
+        {
+          "id": 576,
+          "path": "Handle M4:1/Handle:2"
+        },
+        {
+          "id": 597,
+          "path": "M4x8 SHCS:1"
+        },
+        {
+          "id": 598,
+          "path": "M4x8 SHCS:2"
+        },
+        {
+          "id": 599,
+          "path": "M4x14 SHCS:1"
+        },
+        {
+          "id": 600,
+          "path": "M4 Hex Nut:1"
+        },
+        {
+          "id": 601,
+          "path": "M4x14 SHCS:2"
+        },
+        {
+          "id": 602,
+          "path": "M4 Hex Nut:2"
+        },
+        {
+          "id": 603,
+          "path": "M4x14 SHCS:3"
+        },
+        {
+          "id": 604,
+          "path": "M4 Hex Nut:3"
+        },
+        {
+          "id": 605,
+          "path": "M4x14 SHCS:4"
+        },
+        {
+          "id": 606,
+          "path": "M4 Hex Nut:4"
+        },
+        {
+          "id": 589,
+          "path": "Control Cover:1/Control cover box:1"
+        },
+        {
+          "id": 652,
+          "path": "M4x14 SHCS:28"
+        },
+        {
+          "id": 653,
+          "path": "M4x14 SHCS:29"
+        },
+        {
+          "id": 654,
+          "path": "M4x14 SHCS:30"
+        },
+        {
+          "id": 655,
+          "path": "M4x14 SHCS:31"
+        },
+        {
+          "id": 656,
+          "path": "Battery Box v3:1"
+        },
+        {
+          "id": 657,
+          "path": "Battery Box Lid v3:1"
+        },
+        {
+          "id": 658,
+          "path": "M4x14 SHCS:32"
+        },
+        {
+          "id": 659,
+          "path": "M4 Hex Nut:21"
+        },
+        {
+          "id": 660,
+          "path": "M4x14 SHCS:33"
+        },
+        {
+          "id": 661,
+          "path": "M4 Hex Nut:22"
+        },
+        {
+          "id": 662,
+          "path": "M4x14 SHCS:34"
+        },
+        {
+          "id": 663,
+          "path": "M4 Hex Nut:23"
+        },
+        {
+          "id": 664,
+          "path": "M4x14 SHCS:35"
+        },
+        {
+          "id": 665,
+          "path": "M4 Hex Nut:24"
+        },
+        {
+          "id": 666,
+          "path": "M4x8 SHCS:27"
+        },
+        {
+          "id": 667,
+          "path": "M4x8 SHCS:28"
+        },
+        {
+          "id": 668,
+          "path": "M4x8 SHCS:29"
+        },
+        {
+          "id": 669,
+          "path": "M4x8 SHCS:30"
+        }
+      ]
+    },
+    "yaw": {
+      "solids": 25,
+      "occurrences": [
+        {
+          "id": 569,
+          "path": "Yaw Stage:1/SG90_Yaw_Horn:1"
+        },
+        {
+          "id": 571,
+          "path": "Yaw Stage:1/M2x4_horn_screw_1:1"
+        },
+        {
+          "id": 572,
+          "path": "Yaw Stage:1/M2x4_horn_screw_2:1"
+        },
+        {
+          "id": 577,
+          "path": "Arm_SER:1/B1_Bracket_J1:1"
+        },
+        {
+          "id": 580,
+          "path": "Arm_SER:1/L1_Lid_J1:1"
+        },
+        {
+          "id": 583,
+          "path": "Arm_SER:1/SER0063_J1:1"
+        },
+        {
+          "id": 608,
+          "path": "M4x8 SHCS:11"
+        },
+        {
+          "id": 609,
+          "path": "M4 Hex Nut:9"
+        },
+        {
+          "id": 610,
+          "path": "M4x8 SHCS:12"
+        },
+        {
+          "id": 611,
+          "path": "M4 Hex Nut:10"
+        },
+        {
+          "id": 612,
+          "path": "M4x8 SHCS:13"
+        },
+        {
+          "id": 613,
+          "path": "M4 Hex Nut:11"
+        },
+        {
+          "id": 614,
+          "path": "M4x8 SHCS:14"
+        },
+        {
+          "id": 615,
+          "path": "M4 Hex Nut:12"
+        },
+        {
+          "id": 616,
+          "path": "M4x14 SHCS:9"
+        },
+        {
+          "id": 617,
+          "path": "M4x14 SHCS:10"
+        },
+        {
+          "id": 618,
+          "path": "M4x14 SHCS:11"
+        },
+        {
+          "id": 619,
+          "path": "M4x14 SHCS:12"
+        },
+        {
+          "id": 620,
+          "path": "M4x14 SHCS:13"
+        },
+        {
+          "id": 647,
+          "path": "M4x8 SHCS:23"
+        },
+        {
+          "id": 648,
+          "path": "M4x8 SHCS:24"
+        },
+        {
+          "id": 649,
+          "path": "M4x8 SHCS:25"
+        },
+        {
+          "id": 650,
+          "path": "M4x8 SHCS:26"
+        },
+        {
+          "id": 590,
+          "path": "Yaw Rotor Top:1/Yaw_Rotor #1:1"
+        }
+      ]
+    },
+    "upper": {
+      "solids": 18,
+      "occurrences": [
+        {
+          "id": 578,
+          "path": "Arm_SER:1/B2_Link1:1"
+        },
+        {
+          "id": 581,
+          "path": "Arm_SER:1/L2_Lid_J2:1"
+        },
+        {
+          "id": 584,
+          "path": "Arm_SER:1/SER0063_J2:1"
+        },
+        {
+          "id": 586,
+          "path": "Arm_SER:1/Horn_J1:1"
+        },
+        {
+          "id": 621,
+          "path": "M4x8 SHCS:15"
+        },
+        {
+          "id": 622,
+          "path": "M4 Hex Nut:13"
+        },
+        {
+          "id": 623,
+          "path": "M4x8 SHCS:16"
+        },
+        {
+          "id": 624,
+          "path": "M4 Hex Nut:14"
+        },
+        {
+          "id": 625,
+          "path": "M4x8 SHCS:17"
+        },
+        {
+          "id": 626,
+          "path": "M4 Hex Nut:15"
+        },
+        {
+          "id": 627,
+          "path": "M4x8 SHCS:18"
+        },
+        {
+          "id": 628,
+          "path": "M4 Hex Nut:16"
+        },
+        {
+          "id": 629,
+          "path": "M4x14 SHCS:14"
+        },
+        {
+          "id": 630,
+          "path": "M4x14 SHCS:15"
+        },
+        {
+          "id": 631,
+          "path": "M4x14 SHCS:16"
+        },
+        {
+          "id": 632,
+          "path": "M4x14 SHCS:17"
+        },
+        {
+          "id": 633,
+          "path": "M4x14 SHCS:18"
+        }
+      ]
+    },
+    "fore": {
+      "solids": 18,
+      "occurrences": [
+        {
+          "id": 579,
+          "path": "Arm_SER:1/B3_Link2:1"
+        },
+        {
+          "id": 582,
+          "path": "Arm_SER:1/L3_Lid_J3:1"
+        },
+        {
+          "id": 585,
+          "path": "Arm_SER:1/SER0063_J3:1"
+        },
+        {
+          "id": 587,
+          "path": "Arm_SER:1/Horn_J2:1"
+        },
+        {
+          "id": 634,
+          "path": "M4x8 SHCS:19"
+        },
+        {
+          "id": 635,
+          "path": "M4 Hex Nut:17"
+        },
+        {
+          "id": 636,
+          "path": "M4x8 SHCS:20"
+        },
+        {
+          "id": 637,
+          "path": "M4 Hex Nut:18"
+        },
+        {
+          "id": 638,
+          "path": "M4x8 SHCS:21"
+        },
+        {
+          "id": 639,
+          "path": "M4 Hex Nut:19"
+        },
+        {
+          "id": 640,
+          "path": "M4x8 SHCS:22"
+        },
+        {
+          "id": 641,
+          "path": "M4 Hex Nut:20"
+        },
+        {
+          "id": 642,
+          "path": "M4x14 SHCS:19"
+        },
+        {
+          "id": 643,
+          "path": "M4x14 SHCS:20"
+        },
+        {
+          "id": 644,
+          "path": "M4x14 SHCS:21"
+        },
+        {
+          "id": 645,
+          "path": "M4x14 SHCS:22"
+        },
+        {
+          "id": 646,
+          "path": "M4x14 SHCS:23"
+        }
+      ]
+    },
+    "tool": {
+      "solids": 5,
+      "occurrences": [
+        {
+          "id": 588,
+          "path": "Arm_SER:1/Horn_J3:1"
+        },
+        {
+          "id": 592,
+          "path": "Hand Attachment_final:1/hand attachment NEW:1"
+        },
+        {
+          "id": 591,
+          "path": "Hand Attachment_final:1/hand attachment NEW:1/hand clip NEW:1"
+        },
+        {
+          "id": 675,
+          "path": "B4_Wrist_Mount NEW:1"
+        }
+      ]
+    }
+  },
+  "empty_products": [
+    [
+      567,
+      [
+        "Yaw Stage:1",
+        "Yaw_Rotor:1"
+      ]
+    ],
+    [
+      670,
+      [
+        "Hand Attachment:2"
+      ]
+    ],
+    [
+      672,
+      [
+        "PocketRelief2:1"
+      ]
+    ],
+    [
+      673,
+      [
+        "PocketRelief3:1"
+      ]
+    ]
+  ],
+  "assumptions": [
+    "Fasteners grouped by their associated servo housing and mounting location.",
+    "Bearing balls fixed to base as a rigid-body simplification.",
+    "Servo horn zero offsets and positive direction require bench calibration.",
+    "Actual gripper absent. Gripper mass and mount position require confirmation."
+  ],
+  "total_solids": 153
+}

@@ -1,7 +1,6 @@
 #include <Arduino.h>
 #include <Servo.h>
 
-// ES2C6 Robotic Hand Revised schematic, Arduino Uno R3.
 const byte FORCE_PIN = A0;
 const byte SHOULDER_POT = A1;
 const byte ELBOW_POT = A2;
@@ -15,36 +14,40 @@ const byte ELBOW_PIN = 6;
 const byte WRIST_TILT_PIN = 7;
 const byte TRIG_PIN = 8;
 const byte ECHO_PIN = 9;
-const byte LED_PIN = 10;
 const byte BUTTON_PIN = 11;
 
-// Set each direction to 1 or -1 to match the assembled joint.
+// set direction for servo rotation and joystick axis 
 const int BASE_DIRECTION = 1;
 const int SHOULDER_DIRECTION = 1;
 const int ELBOW_DIRECTION = 1;
 const int WRIST_TILT_DIRECTION = 1;
 const int JOYSTICK_X_DIRECTION = 1;
-const int BASE_STOP_US = 1450;  // Adjust until the FS90R stays still.
+const int BASE_STOP_US = 1450;  // adjusting this value until the FS90R stops spinning when the joystick is centered
 const int MANUAL_SWING_US = 300;
 const int FS90R_MIN_US = 1200;
 const int FS90R_MAX_US = 1800;
 const int FT5320M_MIN_US = 500;
 const int FT5320M_MAX_US = 2500;
 
-// Bench-test limits only: set safe mechanical limits before assembly.
+// mechanical limits for servos
 const float SHOULDER_MIN = 0, SHOULDER_MAX = 180;
 const float ELBOW_MIN = 0, ELBOW_MAX = 180;
 const float WRIST_TILT_MIN = 0, WRIST_TILT_MAX = 180;
-const float POT_SLEW_RATE = 45.0f;  // Commanded degrees per second after startup.
-const unsigned long POWER_SETTLE_MS = 1000;  // Allow the 5 V supply to settle.
+
+// potentiometer slew rates and joystick deadzone
+const float POT_SLEW_RATE = 45.0f;  // degrees per second after startup
 const int STICK_CENTER = 512;
 const int STICK_DEADBAND = 32;
+
+// timing constants 
 const unsigned long CONTROL_INTERVAL_MS = 20;
 const unsigned long RANGE_INTERVAL_MS = 250;  // Match the standalone sensor test.
 const unsigned long BUTTON_DEBOUNCE_MS = 25;
-const unsigned long NEAR_ECHO_US = 583;  // Approximately 10 cm round-trip.
+const unsigned long NEAR_ECHO_US = 583;  // 10cm approx 
 const unsigned long ECHO_TIMEOUT_US = 30000;  // Match the standalone sensor test.
+const unsigned long POWER_SETTLE_MS = 1000;  // allow dcdc buck converter to stabilize voltage output
 
+// initial servo angles and servo objects
 Servo baseServo;
 Servo shoulderServo;
 Servo elbowServo;
@@ -53,7 +56,7 @@ float shoulderAngle = 90;
 float elbowAngle = 90;
 float wristTiltAngle = 90;
 
-enum GripperState { READY, CLOSING, HOLDING, OPENING, WAIT_CLEAR };
+enum GripperState { READY, CLOSING, HOLDING, OPENING, WAIT_CLEAR }; // enumerate gripper states for FSM
 
 struct GripperSettings {
     int forceThreshold;
@@ -64,13 +67,15 @@ struct GripperSettings {
 };
 
 GripperState gripperState = READY;
+
+// track gripper movement start time and accumulated opening/closing durations
 unsigned long gripperStartedAt = 0;
-unsigned long gripperClosingMs = 0;  // Motor-on time since the last release.
+unsigned long gripperClosingMs = 0;  
 unsigned long gripperOpeningMs = 0;
 bool gripperReleased = false;
 byte clearSamples = 0;
-// Force threshold, PWM, close direction, close timeout, full opening time.
-// Check the two-second close timeout on the bench.
+
+// gripper settings: force threshold, speed, close direction, close time, full open time
 const GripperSettings GRIPPER_SETTINGS{30, 150, HIGH, 2000, 10000};
 
 void updateGripper(unsigned long now, bool release, bool rangeUpdated, bool objectNear,
@@ -164,7 +169,7 @@ void updateGripper(unsigned long now, bool release, bool rangeUpdated, bool obje
         }
         gripperOpeningMs = gripperClosingMs;
         if (gripperOpeningMs == 0 && !gripperReleased) {
-            gripperOpeningMs = settings.fullOpenTimeMs;  // Starting jaw position is unknown.
+            gripperOpeningMs = settings.fullOpenTimeMs;  
         }
         if (gripperOpeningMs > 0) {
             gripperState = OPENING;
@@ -225,10 +230,8 @@ void setup() {
     pinMode(TRIG_PIN, OUTPUT);
     digitalWrite(TRIG_PIN, LOW);
     pinMode(ECHO_PIN, INPUT);
-    pinMode(BUTTON_PIN, INPUT_PULLUP);  // Joystick switch connects D11 to ground.
-    pinMode(LED_PIN, OUTPUT);
-    // Match each pot to the joint's actual position before power-on:
-    // the first servo command can move quickly from an unknown angle.
+    pinMode(BUTTON_PIN, INPUT_PULLUP);  
+
     delay(POWER_SETTLE_MS);
     shoulderAngle = SHOULDER_MIN + (SHOULDER_MAX - SHOULDER_MIN) * (analogRead(SHOULDER_POT) / 1023.0f);
     elbowAngle = ELBOW_MIN + (ELBOW_MAX - ELBOW_MIN) * (analogRead(ELBOW_POT) / 1023.0f);
@@ -241,7 +244,6 @@ void setup() {
     shoulderServo.attach(SHOULDER_PIN, FT5320M_MIN_US, FT5320M_MAX_US);
     elbowServo.attach(ELBOW_PIN, FT5320M_MIN_US, FT5320M_MAX_US);
     wristTiltServo.attach(WRIST_TILT_PIN, FT5320M_MIN_US, FT5320M_MAX_US);
-    digitalWrite(LED_PIN, HIGH);  // Firmware is running.
 }
 
 void loop() {

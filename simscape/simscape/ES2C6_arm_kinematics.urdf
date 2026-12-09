@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<!--
+  ES2C6 provisional multibody tree, reconstructed from named STEP occurrences
+  and the supplied Arduino firmware. Units are SI.
+
+  The visual shapes and inertias are intentionally simple placeholders. The
+  source STEP has no mate graph or materials, so they are not a replacement for
+  the supplied CAD geometry or an FEA mass-property calculation.
+-->
+<robot name="ES2C6_Arm_Reconstructed">
+  <material name="base_gray"><color rgba="0.32 0.36 0.40 1"/></material>
+  <material name="link_blue"><color rgba="0.10 0.30 0.72 1"/></material>
+  <material name="wrist_green"><color rgba="0.12 0.55 0.35 1"/></material>
+  <material name="gripper_orange"><color rgba="0.90 0.36 0.08 1"/></material>
+
+  <link name="base_frame"/>
+
+  <link name="yaw_rotor">
+    <!-- PROVISIONAL mass/inertia: replace using CAD mass properties. -->
+    <inertial>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00010"/>
+    </inertial>
+    <visual name="Yaw_Rotor_reference">
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.050"/></geometry>
+      <material name="base_gray"/>
+    </visual>
+  </link>
+
+  <joint name="J0_base_yaw" type="continuous">
+    <parent link="base_frame"/>
+    <child link="yaw_rotor"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <dynamics damping="0.004" friction="0.001"/>
+  </joint>
+
+  <link name="upper_arm">
+    <!-- 110 mm link length inferred from the CAD placement spacing; verify. -->
+    <inertial>
+      <origin xyz="0.055 0 0" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00014" iyz="0" izz="0.00014"/>
+    </inertial>
+    <visual name="B2_Link1_proxy">
+      <origin xyz="0.055 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.110 0.030 0.026"/></geometry>
+      <material name="link_blue"/>
+    </visual>
+  </link>
+
+  <joint name="J1_shoulder" type="revolute">
+    <parent link="yaw_rotor"/>
+    <child link="upper_arm"/>
+    <origin xyz="0 0 0.060" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.3490658504" upper="2.6179938780" effort="1.5" velocity="2.0943951024"/>
+    <dynamics damping="0.010" friction="0.004"/>
+  </joint>
+
+  <link name="forearm">
+    <!-- 110 mm link length inferred from CAD placement spacing; verify. -->
+    <inertial>
+      <origin xyz="0.055 0 0" rpy="0 0 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="0.000025" ixy="0" ixz="0" iyy="0.00012" iyz="0" izz="0.00012"/>
+    </inertial>
+    <visual name="B3_Link2_proxy">
+      <origin xyz="0.055 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.110 0.028 0.024"/></geometry>
+      <material name="link_blue"/>
+    </visual>
+  </link>
+
+  <joint name="J2_elbow" type="revolute">
+    <parent link="upper_arm"/>
+    <child link="forearm"/>
+    <origin xyz="0.110 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.5235987756" upper="2.7925268032" effort="1.5" velocity="2.0943951024"/>
+    <dynamics damping="0.010" friction="0.004"/>
+  </joint>
+
+  <link name="wrist_mount">
+    <inertial>
+      <origin xyz="0.035 0 0" rpy="0 0 0"/>
+      <mass value="0.08"/>
+      <inertia ixx="0.00002" ixy="0" ixz="0" iyy="0.00005" iyz="0" izz="0.00005"/>
+    </inertial>
+    <visual name="B4_Wrist_Mount_NEW_proxy">
+      <origin xyz="0.035 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.070 0.040 0.035"/></geometry>
+      <material name="wrist_green"/>
+    </visual>
+  </link>
+
+  <joint name="J3_wrist_tilt" type="revolute">
+    <parent link="forearm"/>
+    <child link="wrist_mount"/>
+    <origin xyz="0.110 0 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.3490658504" upper="2.7925268032" effort="1.2" velocity="2.0943951024"/>
+    <dynamics damping="0.008" friction="0.003"/>
+  </joint>
+
+  <link name="gripper">
+    <inertial>
+      <origin xyz="0.040 0 0" rpy="0 0 0"/>
+      <mass value="0.14"/>
+      <inertia ixx="0.00005" ixy="0" ixz="0" iyy="0.00010" iyz="0" izz="0.00010"/>
+    </inertial>
+    <visual name="Grabber_Assembly_proxy">
+      <origin xyz="0.040 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.080 0.060 0.045"/></geometry>
+      <material name="gripper_orange"/>
+    </visual>
+  </link>
+
+  <!-- The jaws are internally driven but their travel is absent from the STEP. -->
+  <joint name="J4_gripper_mount" type="fixed">
+    <parent link="wrist_mount"/>
+    <child link="gripper"/>
+    <origin xyz="0.070 0 0" rpy="0 0 0"/>
+  </joint>
+</robot>

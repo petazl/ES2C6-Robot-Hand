@@ -1,0 +1,114 @@
+{
+  "_id":"1",
+  "_mw_element_name":"WindowsInfo",
+  "_mw_element_type":"COSObject",
+  "_object_class":"Simulink.BDWindowsInfo",
+  "_properties":{
+    "BDUuid":"257464cf-8cbe-414c-bbb5-edecb767bbe6",
+    "WindowsInfo":{
+      "_id":"2",
+      "_object_class":"Simulink.WindowInfo",
+      "_properties":{
+        "DockComponentsInfo":{
+          "_array_class":"Simulink.DockComponentInfo",
+          "_dimensions":[1,  2],
+          "_elements":[
+            {
+              "_id":"6",
+              "_properties":{
+                "CreateCallback":"",
+                "DockPosition":"Right",
+                "Floating":false,
+                "Height":{
+                  "_type":"int32",
+                  "_value":"480"
+                },
+                "ID":"Property Inspector",
+                "Minimized":"Unset",
+                "Type":"GLUE2:PropertyInspector",
+                "UserData":"",
+                "Visible":false,
+                "Width":{
+                  "_type":"int32",
+                  "_value":"640"
+                }
+              }
+            },
+            {
+              "_id":"7",
+              "_properties":{
+                "CreateCallback":"",
+                "DockPosition":"Left",
+                "Floating":false,
+                "Height":{
+                  "_type":"int32",
+                  "_value":"480"
+                },
+                "ID":"Referenced Files",
+                "Minimized":"Unset",
+                "Type":"Simulink:Editor:ReferencedFiles",
+                "UserData":"{\"filterShowRefModels\":\"true\",\"filterShowRefSubs\":\"true\",\"filterShowOnlyDirtyFiles\":\"false\"}",
+                "Visible":false,
+                "Width":{
+                  "_type":"int32",
+                  "_value":"640"
+                }
+              }
+            }
+          ]
+        },
+        "EditorsInfo":{
+          "_id":"5",
+          "_object_class":"Simulink.EditorInfo",
+          "_properties":{
+            "Extents":[1280,  572],
+            "IsActive":true,
+            "IsTabbed":true,
+            "LoadSaveID":"0",
+            "Offset":[-479.38054317666547,  43.842003868793995],
+            "SceneRectInView":[-479.38054317666547,  43.842003868793995,  1436.4559558243295,  641.91625525899724],
+            "ViewObjType":"SimulinkTopLevel",
+            "ZoomFactor":0.89108196795735017
+          }
+        },
+        "ExplorerBarInfo":{
+          "_id":"4",
+          "_object_class":"Simulink.ExplorerBarInfo",
+          "_properties":{
+            "Visible":true
+          }
+        },
+        "IsActive":true,
+        "Location":[58,  108,  1282,  689],
+        "ModelBrowserInfo":{
+          "_id":"3",
+          "_object_class":"Simulink.ModelBrowserInfo",
+          "_properties":{
+            "DockPosition":"Left",
+            "Filter":{
+              "_type":"int32",
+              "_value":"9"
+            },
+            "Height":{
+              "_type":"int32",
+              "_value":"50"
+            },
+            "Minimized":"Unset",
+            "Visible":false,
+            "Width":{
+              "_type":"int32",
+              "_value":"50"
+            }
+          }
+        },
+        "PersistedApps":{
+          "_array_type":"Cell",
+          "_dimensions":[0,  1],
+          "_elements":[]
+        },
+        "WindowState":"AAAA\/wAAAAD9AAAAAwAAAAAAAAC9AAAB+PwCAAAABPsAAAAWAEQAbwBjAGsAVwBpAGQAZwBlAHQAMwEAAAAxAAAB+AAAAAAAAAAA+wAAABYARABvAGMAawBXAGkAZABnAGUAdAA0AAAAAAD\/\/\/\/\/AAAAAAAAAAD7AAAAUgBHAEwAVQBFADIAIAB0AHIAZQBlACAAYwBvAG0AcABvAG4AZQBuAHQALwBHAEwAVQBFADIAIAB0AHIAZQBlACAAYwBvAG0AcABvAG4AZQBuAHQAAAAAAP\/\/\/\/8AAABjAP\/\/\/\/sAAABgAFMAaQBtAHUAbABpAG4AawA6AEUAZABpAHQAbwByADoAUgBlAGYAZQByAGUAbgBjAGUAZABGAGkAbABlAHMALwBSAGUAZgBlAHIAZQBuAGMAZQBkACAARgBpAGwAZQBzAAAAAAD\/\/\/\/\/AAAAjQD\/\/\/8AAAABAAAAAAAAAAD8AgAAAAH7AAAAVABHAEwAVQBFADIAOgBQAHIAbwBwAGUAcgB0AHkASQBuAHMAcABlAGMAdABvAHIALwBQAHIAbwBwAGUAcgB0AHkAIABJAG4AcwBwAGUAYwB0AG8AcgAAAAAA\/\/\/\/\/wAAAawA\/\/\/\/AAAAAwAAAAAAAAAA\/AEAAAAB+\/\/\/\/\/8AAAAAAP\/\/\/\/8AAAJ5AP\/\/\/wAABQIAAAIEAAAAAQAAAAIAAAABAAAAAvwAAAABAAAAAgAAAAA=",
+        "WindowUuid":"6f03c2ab-36f4-4ac6-8c4e-fcfb646ce677"
+      }
+    }
+  }
+}

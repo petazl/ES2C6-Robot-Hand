@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0",
+  "title": "ES2C6 articulated arm reconstruction manifest",
+  "source": {
+    "step_file": "Arm Assembly FINAL.step",
+    "step_schema": "AP214 / AUTOMOTIVE_DESIGN",
+    "length_units": "mm",
+    "mass_units": "kg",
+    "status": "Geometry and assembly hierarchy verified; no CAD mates or kinematic constraints were present in the STEP."
+  },
+  "coordinate_convention": {
+    "cad": "The imported STEP world frame. Fusion reports joint origins and axes in this frame.",
+    "simscape": "URDF uses metres and right-handed coordinates. Revolute axes are z in each joint frame."
+  },
+  "joint_definitions": [
+    {
+      "id": "J0_base_yaw",
+      "type": "continuous_revolute",
+      "parent_occurrence": "Yaw_Stator:1",
+      "child_occurrence": "Yaw_Rotor:1",
+      "actuator": "FS90R continuous-rotation servo on Arduino D4",
+      "firmware_limit_deg": null,
+      "native_motion_limit": "none; cable-twist envelope must be established on the physical arm",
+      "axis_evidence": "Coaxial yaw stator/rotor geometry named in the STEP; auto-selected cylindrical mating faces require review.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J1_shoulder",
+      "type": "revolute",
+      "parent_occurrence": "B1_Bracket_J1:1",
+      "child_occurrence": "B2_Link1:1",
+      "actuator": "SER0063_J1 / Arduino D5",
+      "firmware_limit_deg": [20, 150],
+      "native_motion_limit_deg": [20, 150],
+      "axis_evidence": "Named J1 bracket, link, servo and horn appear in the Arm_SER subassembly. Exact face selection is automated but must be previewed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J2_elbow",
+      "type": "revolute",
+      "parent_occurrence": "B2_Link1:1",
+      "child_occurrence": "B3_Link2:1",
+      "actuator": "SER0063_J2 / Arduino D6",
+      "firmware_limit_deg": [30, 160],
+      "native_motion_limit_deg": [30, 160],
+      "axis_evidence": "Named Link1, Link2, J2 servo and horn appear in the Arm_SER subassembly. Exact face selection is automated but must be previewed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J3_wrist_tilt",
+      "type": "revolute",
+      "parent_occurrence": "B3_Link2:1",
+      "child_occurrence": "B4_Wrist_Mount NEW:1",
+      "actuator": "SER0063_J3 / Arduino D7",
+      "firmware_limit_deg": [20, 160],
+      "native_motion_limit_deg": [20, 160],
+      "axis_evidence": "Named Link2, wrist mount, J3 servo and horn appear in the STEP. Exact face selection is automated but must be previewed.",
+      "confidence": "medium"
+    },
+    {
+      "id": "J4_gripper",
+      "type": "unknown_internal_mechanism",
+      "parent_occurrence": "Grabber Assembly:1",
+      "child_occurrence": null,
+      "actuator": "Makeblock 12 V DC gripper via motor driver (Arduino D2 direction, D3 PWM)",
+      "firmware_limit_deg": null,
+      "native_motion_limit": "not inferred; the supplied firmware is time/force controlled and contains no jaw position or stroke calibration",
+      "axis_evidence": "The STEP contains a Grabber Assembly but no explicit internal mate or jaw-stroke metadata.",
+      "confidence": "low"
+    }
+  ],
+  "rigidly_attached_components": [
+    "SG90_Yaw_Horn:1 to Yaw_Rotor:1 after horn-clock verification",
+    "Horn_J1:1 to its driven shoulder link after horn-clock verification",
+    "Horn_J2:1 to its driven elbow link after horn-clock verification",
+    "Horn_J3:1 to its driven wrist link after horn-clock verification",
+    "L1_Lid_J1:1, L2_Lid_J2:1 and L3_Lid_J3:1 to their matching bracket/link housings"
+  ],
+  "open_items_before_signoff": [
+    "Preview every generated joint through its full range with collision checking enabled.",
+    "Confirm which side of each horn is rigidly driven before adding rigid groups.",
+    "Measure cable-twist-safe base travel; an FS90R has no position stop in firmware.",
+    "Measure gripper open/closed jaw stroke and its hard stops before modeling it as a prismatic joint.",
+    "Assign real materials, fastener preload, contacts and payload before treating any FEA stress result as valid."
+  ]
+}
